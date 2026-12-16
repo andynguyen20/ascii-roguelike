@@ -25,4 +25,5 @@ public:
     void create_end();
     void add_end_point();
     void add_inner_walls(); // Hardcoded for now, add fair randomization in the future
+    bool within_bounds(Point position);
 };

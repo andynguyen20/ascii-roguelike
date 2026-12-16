@@ -13,7 +13,7 @@ Dungeon::Dungeon(Point end)
     : grid_{}, end_{end}
 {
     // Make this more robust in the future so actual rows and columns can be passed
-    // instead of manual indices starting from 0
+    // into end instead of manual indices starting from 0 
     if (end.col_ < 0 || end.col_ >= width_)
         throw std::runtime_error{"End point column out of range"};
     if (end.row_ < 0 || end.col_ >= height_)

@@ -4,9 +4,10 @@
 
 struct Point 
 {
+    char value_;
     std::size_t row_;
     std::size_t col_;
-    Point(std::size_t row, std::size_t col);
+    Point(char value, std::size_t row, std::size_t col);
 };
 
 class Dungeon 
@@ -22,4 +23,6 @@ public:
     void create_floors();
     void create_walls();
     void create_end();
+    void add_end_point();
+    void add_inner_walls(); // Hardcoded for now, add fair randomization in the future
 };

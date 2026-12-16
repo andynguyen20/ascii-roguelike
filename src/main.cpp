@@ -1,9 +1,18 @@
 #include "Dungeon.hpp"
+#include <iostream>
 #include <stdexcept>
 
 int main()
 {
-    Point end = {8, 8};
-    Dungeon dungeon(end);
-    dungeon.print();
+    try 
+    {
+        Point end = {8, 8};
+        Dungeon dungeon(end);
+        dungeon.print();
+    } 
+    catch (const std::runtime_error& e)
+    {
+        std::cerr << "Error: " << e.what() << '\n';
+        return 1;
+    }
 }

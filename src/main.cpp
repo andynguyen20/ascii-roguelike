@@ -9,14 +9,20 @@ int main()
         Point end = { 8, 8};
         Dungeon dungeon(end);
         dungeon.print();
-        for (std::size_t i = 0; i < 100; ++i) 
-        {
-            std::size_t row = i / dungeon.width();
-            std::size_t col = i % dungeon.width();
-            auto temp = dungeon.current_terrain({row, col});
-            auto walkable = dungeon.is_walkable({row, col});
-            std::cout << "Point: {" << row << ", " << col << "} | Current Terrain: " << static_cast<char>(temp) << " | Is walkable: " << (walkable ? "Yes" : "No") << "\n"; 
-        }
+        std::size_t row = -2;
+        std::size_t col = -2;
+        bool temp = dungeon.is_walkable({row, col});
+        std::cout << temp << '\n';
+        
+        row = 17;
+        col = 19;
+        temp = dungeon.is_walkable({row, col});
+        std::cout << temp << '\n';
+
+        row = end.row_;
+        col = end.col_;
+        temp = dungeon.is_walkable({row, col});
+        std::cout << temp << '\n';
     } 
     catch (const std::runtime_error& e)
     {

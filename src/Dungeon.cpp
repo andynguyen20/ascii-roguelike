@@ -36,6 +36,7 @@ void Dungeon::print() const
         auto terrain = static_cast<char>(grid_[i]);
         std::cout << terrain << ' ';
     }
+    std::cout << '\n';
 }
 
 void Dungeon::create_floors()
@@ -91,7 +92,7 @@ bool Dungeon::within_bounds(Point coordinate) const
     std::size_t position = (coordinate.row_ * height_) + coordinate.col_; 
     std::size_t row = position / width_;
     std::size_t col = position % width_;
-    if (row == 0 || row == height_ - 1 || col == 0 || col == width_ - 1)
+    if (row <= 0 || row >= height_ - 1 || col <= 0 || col >= width_ - 1)
         return false;
     return true;   
 }

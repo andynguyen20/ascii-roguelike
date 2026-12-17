@@ -68,8 +68,9 @@ void Dungeon::add_inner_walls()
 // Dungeon. Fair randomization will be implemented in the future once a 
 // tested version of the game is playable 
 {
+// use a vector of points and traverse through and add it to the grid
     std::size_t index = 0;
-    std::vector<Point> points = {{'#', 2, 4}, {'#', 2, 5}, {'#', 4, 6}, {'#', 5, 6}, {'#', 7, 2}, {'#', 7, 4}};
+    std::vector<Point> points = {{'#', 2, 4}, {'#', 2, 5}, {'#', 4, 6}, {'#', 5, 6}, {'#', 7, 2}, {'#', 7, 3}};
     for (const Point& point : points) 
     {
         index = (point.row_ * height_) + point.col_;

@@ -5,7 +5,7 @@
 enum class Terrain : char {
     Wall = '#',
     Floor = '.',
-    Exit = 'E'
+    Exit = 'E',
 };
 
 struct Point 

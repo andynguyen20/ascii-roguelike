@@ -31,7 +31,7 @@ public:
     void add_exit_point();
     void add_inner_walls(); // Hardcoded for now, add fair randomization in the future
     bool within_bounds(Point coordinate) const;
-    const std::size_t width() { return width_; } const; 
-    const std::size_t height() {return height_; } const;
-    const Terrain current_terrain(Point coordinate) const;
+    std::size_t width() { return width_; } const; 
+    std::size_t height() {return height_; } const;
+    Terrain current_terrain(Point coordinate) const;
 };

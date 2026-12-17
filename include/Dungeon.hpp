@@ -31,4 +31,6 @@ public:
     void add_exit_point();
     void add_inner_walls(); // Hardcoded for now, add fair randomization in the future
     bool within_bounds(Point coordinate);
+    std::size_t width() { return width_; }; 
+    std::size_t height() {return height_; };
 };

@@ -13,8 +13,8 @@ int main()
         {
             std::size_t row = i / dungeon.width();
             std::size_t col = i % dungeon.width();
-            bool temp = dungeon.within_bounds({row, col});
-            std::cout << "Point: {" << row << ", " << col << "} | Within bounds: " << (temp ? "Yes" : "No") << "\n"; 
+            Terrain temp = dungeon.current_terrain({row, col});
+            std::cout << "Point: {" << row << ", " << col << "} | Current Terrain: " << static_cast<char>(temp) << "\n"; 
         }
     } 
     catch (const std::runtime_error& e)

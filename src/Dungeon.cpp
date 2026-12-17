@@ -95,3 +95,10 @@ bool Dungeon::within_bounds(Point coordinate)
         return false;
     return true;   
 }
+
+Terrain Dungeon::current_terrain(Point coordinate)
+{
+    std::size_t position = (coordinate.row_ * height_) + coordinate.col_; 
+    Terrain terrain = grid_[position];
+    return terrain;
+}

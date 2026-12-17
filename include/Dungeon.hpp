@@ -33,4 +33,5 @@ public:
     bool within_bounds(Point coordinate);
     std::size_t width() { return width_; }; 
     std::size_t height() {return height_; };
+    Terrain current_terrain(Point coordinate);
 };

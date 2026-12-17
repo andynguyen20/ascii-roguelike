@@ -10,18 +10,18 @@ Point::Point(char value, std::size_t row, std::size_t col)
 
 }
 
-Dungeon::Dungeon(Point end)
-    : grid_{}, end_{end}
+Dungeon::Dungeon(Point exit)
+    : grid_{}, exit_{exit}
 {
     // Make this more robust in the future so actual rows and columns can be passed
-    // into end instead of manual indices starting from 0 
-    if (end.col_ < 0 || end.col_ >= width_)
-        throw std::runtime_error{"End point column out of range"};
-    if (end.row_ < 0 || end.col_ >= height_)
-        throw std::runtime_error{"End point row out of range"};
+    // into exit instead of manual indices starting from 0 
+    if (exit.col_ < 0 || exit.col_ >= width_)
+        throw std::runtime_error{"Exit point column out of range"};
+    if (exit.row_ < 0 || exit.col_ >= height_)
+        throw std::runtime_error{"Exit point row out of range"};
     create_floors();
     create_walls();
-    add_end_point();
+    add_exit_point();
     add_inner_walls();
 }
 
@@ -33,7 +33,8 @@ void Dungeon::print()
         {
             std::cout << '\n';
         }
-        std::cout << grid_[i] << ' ';
+        char terrain = static_cast<char>(grid_[i]);
+        std::cout << terrain << ' ';
     }
 }
 
@@ -41,7 +42,7 @@ void Dungeon::create_floors()
 {
     for (auto& x : grid_) 
     {
-        x = '.';
+        x = Terrain::Floor;
     }
 }
 
@@ -52,14 +53,14 @@ void Dungeon::create_walls()
         std::size_t row = i / width_;
         std::size_t col = i % width_;
         if (row == 0 || row == height_ - 1 || col == 0 || col == width_ - 1)
-            grid_[i] = '#';
+            grid_[i] = Terrain::Wall;
     }
 }
 
-void Dungeon::add_end_point()
+void Dungeon::add_exit_point()
 {
-    std::size_t index = (end_.row_ * height_) + end_.col_;
-    grid_[index] = end_.value_;
+    std::size_t index = (exit_.row_ * height_) + exit_.col_;
+    grid_[index] = Terrain::Exit;
 }
 
 
@@ -68,12 +69,16 @@ void Dungeon::add_inner_walls()
 // Dungeon. Fair randomization will be implemented in the future once a 
 // tested version of the game is playable 
 {
-// use a vector of points and traverse through and add it to the grid
     std::size_t index = 0;
     std::vector<Point> points = {{'#', 2, 4}, {'#', 2, 5}, {'#', 4, 6}, {'#', 5, 6}, {'#', 7, 2}, {'#', 7, 3}};
     for (const Point& point : points) 
     {
         index = (point.row_ * height_) + point.col_;
-        grid_[index] = point.value_;
+        grid_[index] = Terrain::Wall;
     }
+}
+
+bool Dungeon::within_bounds(Point position)
+{
+    return false;   
 }

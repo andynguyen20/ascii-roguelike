@@ -2,6 +2,12 @@
 #include <array>
 #include <cstddef>
 
+enum class Terrain : char {
+    Wall = '#',
+    Floor = '.',
+    Exit = 'E'
+};
+
 struct Point 
 {
     char value_;
@@ -15,15 +21,15 @@ class Dungeon
 private:
     static constexpr std::size_t width_ = 10;
     static constexpr std::size_t height_ = 10;
-    std::array<char, width_ * height_> grid_ {};
-    Point end_;
+    std::array<Terrain, width_ * height_> grid_ {};
+    Point exit_;
 public:
-    Dungeon(Point end);
+    Dungeon(Point exit);
     void print();
     void create_floors();
     void create_walls();
-    void create_end();
-    void add_end_point();
+    void create_exit();
+    void add_exit_point();
     void add_inner_walls(); // Hardcoded for now, add fair randomization in the future
-    bool within_bounds(Point position);
+    bool within_bounds(Point coordinate);
 };

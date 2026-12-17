@@ -33,7 +33,7 @@ void Dungeon::print() const
         {
             std::cout << '\n';
         }
-        char terrain = static_cast<char>(grid_[i]);
+        auto terrain = static_cast<char>(grid_[i]);
         std::cout << terrain << ' ';
     }
 }
@@ -101,4 +101,12 @@ Terrain Dungeon::current_terrain(Point coordinate) const
     std::size_t position = (coordinate.row_ * height_) + coordinate.col_; 
     Terrain terrain = grid_[position];
     return terrain;
+}
+
+bool Dungeon::is_walkable(Point coordinate) const
+{
+    auto terrain = static_cast<char>(current_terrain(coordinate));
+    if (terrain == '#' || !within_bounds(coordinate))
+        return false;
+    return true;
 }

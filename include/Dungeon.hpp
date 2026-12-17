@@ -24,14 +24,14 @@ private:
     Point exit_;
 public:
     Dungeon(Point exit);
-    void print();
+    void print() const;
     void create_floors();
     void create_walls();
     void create_exit();
     void add_exit_point();
     void add_inner_walls(); // Hardcoded for now, add fair randomization in the future
-    bool within_bounds(Point coordinate);
-    std::size_t width() { return width_; }; 
-    std::size_t height() {return height_; };
-    Terrain current_terrain(Point coordinate);
+    bool within_bounds(Point coordinate) const;
+    const std::size_t width() { return width_; } const; 
+    const std::size_t height() {return height_; } const;
+    const Terrain current_terrain(Point coordinate) const;
 };

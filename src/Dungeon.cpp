@@ -25,7 +25,7 @@ Dungeon::Dungeon(Point exit)
     add_inner_walls();
 }
 
-void Dungeon::print()
+void Dungeon::print() const
 {
     for (std::size_t i = 0; i < grid_.size(); ++i) 
     {
@@ -86,7 +86,7 @@ void Dungeon::add_inner_walls()
     }
 }
 
-bool Dungeon::within_bounds(Point coordinate)
+bool Dungeon::within_bounds(Point coordinate) const
 {
     std::size_t position = (coordinate.row_ * height_) + coordinate.col_; 
     std::size_t row = position / width_;
@@ -96,7 +96,7 @@ bool Dungeon::within_bounds(Point coordinate)
     return true;   
 }
 
-Terrain Dungeon::current_terrain(Point coordinate)
+const Terrain Dungeon::current_terrain(Point coordinate) const
 {
     std::size_t position = (coordinate.row_ * height_) + coordinate.col_; 
     Terrain terrain = grid_[position];

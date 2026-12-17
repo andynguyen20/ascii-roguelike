@@ -67,6 +67,7 @@ void Dungeon::add_inner_walls()
 // Dungeon. Fair randomization will be implemented in the future once a 
 // tested version of the game is playable 
 {
+// use a vector of points and traverse through and add it to the grid
     std::size_t index = 0;
     Point wall1 = {'#', 2, 4};
     index = (wall1.row_ * height_) + wall1.col_;

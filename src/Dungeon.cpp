@@ -4,8 +4,8 @@
 #include <stdexcept>
 #include <vector>
 
-Point::Point(char value, std::size_t row, std::size_t col)
-    : value_{value}, row_{row}, col_{col}
+Point::Point(std::size_t row, std::size_t col)
+    : row_{row}, col_{col}
 {
 
 }
@@ -48,12 +48,12 @@ void Dungeon::create_floors()
 
 void Dungeon::create_walls()
 {
-    for (std::size_t i = 0; i < grid_.size(); ++i)
+    for (std::size_t position = 0; position < grid_.size(); ++position)
     {
-        std::size_t row = i / width_;
-        std::size_t col = i % width_;
+        std::size_t row = position / width_;
+        std::size_t col = position % width_;
         if (row == 0 || row == height_ - 1 || col == 0 || col == width_ - 1)
-            grid_[i] = Terrain::Wall;
+            grid_[position] = Terrain::Wall;
     }
 }
 
@@ -70,7 +70,15 @@ void Dungeon::add_inner_walls()
 // tested version of the game is playable 
 {
     std::size_t index = 0;
-    std::vector<Point> points = {{'#', 2, 4}, {'#', 2, 5}, {'#', 4, 6}, {'#', 5, 6}, {'#', 7, 2}, {'#', 7, 3}};
+    std::vector<Point> points = 
+    {
+        { 2, 4}, 
+        { 2, 5}, 
+        { 4, 6}, 
+        { 5, 6},
+        { 7, 2},
+        { 7, 3}
+    };
     for (const Point& point : points) 
     {
         index = (point.row_ * height_) + point.col_;
@@ -78,7 +86,12 @@ void Dungeon::add_inner_walls()
     }
 }
 
-bool Dungeon::within_bounds(Point position)
+bool Dungeon::within_bounds(Point coordinate)
 {
-    return false;   
+    std::size_t position = (coordinate.row_ * height_) + coordinate.col_; 
+    std::size_t row = position / width_;
+    std::size_t col = position % width_;
+    if (row == 0 || row == height_ - 1 || col == 0 || col == width_ - 1)
+        return false;
+    return true;   
 }

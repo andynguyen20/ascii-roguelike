@@ -10,10 +10,9 @@ enum class Terrain : char {
 
 struct Point 
 {
-    char value_;
     std::size_t row_;
     std::size_t col_;
-    Point(char value, std::size_t row, std::size_t col);
+    Point(std::size_t row, std::size_t col);
 };
 
 class Dungeon 

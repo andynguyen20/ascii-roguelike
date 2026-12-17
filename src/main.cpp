@@ -6,7 +6,7 @@ int main()
 {
     try 
     {
-        Point end = {'E', 8, 8};
+        Point end = { 8, 8};
         Dungeon dungeon(end);
         dungeon.print();
     } 

@@ -2,6 +2,7 @@
 #include <iostream>
 #include <cstddef>
 #include <stdexcept>
+#include <vector>
 
 Point::Point(char value, std::size_t row, std::size_t col)
     : value_{value}, row_{row}, col_{col}
@@ -67,24 +68,11 @@ void Dungeon::add_inner_walls()
 // Dungeon. Fair randomization will be implemented in the future once a 
 // tested version of the game is playable 
 {
-// use a vector of points and traverse through and add it to the grid
     std::size_t index = 0;
-    Point wall1 = {'#', 2, 4};
-    index = (wall1.row_ * height_) + wall1.col_;
-    grid_[index] = wall1.value_;
-    Point wall2 = {'#', 2, 5};
-    index = (wall2.row_ * height_) + wall2.col_;
-    grid_[index] = wall2.value_;
-    Point wall3 = {'#', 4, 6};
-    index = (wall3.row_ * height_) + wall3.col_;
-    grid_[index] = wall3.value_;
-    Point wall4 = {'#', 5, 6};
-    index = (wall4.row_ * height_) + wall4.col_;
-    grid_[index] = wall4.value_;
-    Point wall5 = {'#', 7, 2};
-    index = (wall5.row_ * height_) + wall5.col_;
-    grid_[index] = wall5.value_;
-    Point wall6 = {'#', 7, 3};
-    index = (wall6.row_ * height_) + wall6.col_;
-    grid_[index] = wall6.value_;
+    std::vector<Point> points = {{'#', 2, 4}, {'#', 2, 5}, {'#', 4, 6}, {'#', 5, 6}, {'#', 7, 2}, {'#', 7, 4}};
+    for (const Point& point : points) 
+    {
+        index = (point.row_ * height_) + point.col_;
+        grid_[index] = point.value_;
+    }
 }

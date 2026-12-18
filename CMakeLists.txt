@@ -10,6 +10,9 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 add_executable(ascii_roguelike
     src/main.cpp
     src/Dungeon.cpp
+    src/Game.cpp
+    src/Player.cpp
+    src/Point.cpp
 )
 
 target_include_directories(ascii_roguelike PRIVATE

@@ -66,11 +66,20 @@ void Game::player_move(char move)
 
 void Game::start_game()
 {
-    while (1)
+    while (true)
     {
         print_game();
         char input_move;
-        std::cin >> input_move;
+        if (!(std::cin >> input_move))
+        {
+            std::cout << "Input failure\n";
+            return;
+        }
+        if (input_move == 'q')
+        {
+            std::cout << "You quit\n";
+            return;
+        }
         if (input_move != 'w' && input_move != 'a' && input_move != 's' && input_move != 'd')
         {
             std::cout << "Invalid move | W A S D\n";

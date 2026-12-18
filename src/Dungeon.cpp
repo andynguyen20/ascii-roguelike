@@ -89,8 +89,7 @@ Terrain Dungeon::current_terrain(Point coordinate) const
 
 bool Dungeon::is_walkable(Point coordinate) const
 {
-    auto terrain = static_cast<char>(current_terrain(coordinate));
-    if (!within_bounds(coordinate) || terrain == '#')
+    if (!within_bounds(coordinate) || static_cast<char>(current_terrain(coordinate)) == '#')
         return false;
     return true;
 }

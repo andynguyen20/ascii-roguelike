@@ -36,4 +36,5 @@ public:
     Point position();
     EntityType entity_type();
     void move_player(Direction direction);
+    int current_health() const { return current_health_; }; 
 };

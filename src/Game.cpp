@@ -1,4 +1,5 @@
 #include "Game.hpp"
+#include "Player.hpp"
 #include <iostream>
 
 Game::Game()
@@ -28,7 +29,9 @@ void Game::print_game()
         std::cout << terrain << ' ';
         }
     }
-    std::cout << '\n';
+    std::cout << "\n\n";
+    std::cout << "Health: " << player_.current_health() << '/' << PLAYER_MAX_HEALTH << '\n';
+    std::cout << "Enter action (W/A/S/D): ";
 }
 
 void Game::player_move(char move)

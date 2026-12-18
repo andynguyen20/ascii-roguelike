@@ -8,12 +8,12 @@ Game::Game()
     
 }
 
-void Game::print_game()
+void Game::print_game() const
 {
     for (std::size_t position = 0; position < dungeon_.width() * dungeon_.height(); ++position) 
     {
-        std::size_t row = position / dungeon_.width();
-        std::size_t col = position % dungeon_.width();
+        int row = position / dungeon_.width();
+        int col = position % dungeon_.width();
         Point temp {row, col};
         if (position % dungeon_.width() == 0) 
         {
@@ -45,25 +45,23 @@ void Game::player_move(char move)
     {
         case 'w':
             direction = Direction::Up;
-            movable = dungeon_.is_walkable(player_current_position.check_up());
             break;
         case 'a':
             direction = Direction::Left;
-            movable = dungeon_.is_walkable(player_current_position.check_left());
             break;
         case 's':
             direction = Direction::Down;
-            movable = dungeon_.is_walkable(player_current_position.check_down());
             break;
         case 'd':   
             direction = Direction::Right;
-            movable = dungeon_.is_walkable(player_current_position.check_right());
             break;
         default: 
             break;
     }
+    Point next_position = player_current_position.check_move(direction);
+    movable = dungeon_.is_walkable(next_position);
     if (movable)
-        player_.move_player(direction);
+        player_.move_player(next_position);
 }
 
 void Game::start_game()

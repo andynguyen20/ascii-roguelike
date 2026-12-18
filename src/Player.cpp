@@ -5,33 +5,17 @@ Player::Player()
     
 }
 
-Point Player::position()
+Point Player::position() const
 {
     return position_;
 }
 
-EntityType Player::entity_type()
+EntityType Player::entity_type() const
 {
     return entity_type_;
 }
 
-void Player::move_player(Direction direction)
+void Player::move_player(Point next_position)
 {
-    switch (direction)
-    {
-        case Direction::Up:
-            position_.up();
-            break;
-        case Direction::Down:
-            position_.down();
-            break;
-        case Direction::Left:
-            position_.left();
-            break;
-        case Direction::Right:
-            position_.right();
-            break;
-        default:
-            break;
-    }
+    position_ = next_position;
 }

@@ -10,7 +10,7 @@ private:
     Player player_;
 public:
     Game();
-    void print_game();
+    void print_game() const;
     void player_move(char move);
     void start_game();
 };

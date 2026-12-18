@@ -1,6 +1,7 @@
 #include "Point.hpp"
+#include <stdexcept>
 
-Point::Point(std::size_t row, std::size_t col)
+Point::Point(int row, int col)
     : row_{row}, col_{col}
 {
 
@@ -13,42 +14,19 @@ bool Point::operator==(const Point& a) const
     return false;
 }
 
-void Point::up()
+Point Point::check_move(Direction direction) const
 {
-    row_--;
-}
-
-void Point::down()
-{
-    row_++;
-}
-
-void Point::left()
-{
-    col_--;
-}
-
-void Point::right()
-{
-    col_++;
-}
-
-Point Point::check_up()
-{
-    return Point{row_ - 1, col_};
-}
-
-Point Point::check_down()
-{
-    return Point{row_ + 1, col_};
-}
-
-Point Point::check_left()
-{
-    return Point{row_, col_ - 1};
-}
-
-Point Point::check_right()
-{
-    return Point{row_, col_ + 1};
+    switch (direction)
+    {
+        case Direction::Up:
+            return Point{row_ - 1, col_};
+        case Direction::Down:
+            return Point{row_ + 1, col_};
+        case Direction::Left:
+            return Point{row_, col_ - 1};
+        case Direction::Right:
+            return Point{row_, col_ + 1};
+        default:
+            throw std::runtime_error{"Invalid Direction"};
+    }
 }

@@ -8,6 +8,7 @@ Dungeon::Dungeon()
     create_floors();
     create_walls();
     add_inner_walls();
+    add_exit_point();
 }
 
 void Dungeon::create_floors()
@@ -22,8 +23,8 @@ void Dungeon::create_walls()
 {
     for (std::size_t position = 0; position < grid_.size(); ++position)
     {
-        std::size_t row = position / width_;
-        std::size_t col = position % width_;
+        int row = position / width_;
+        int col = position % width_;
         if (row == 0 || row == height_ - 1 || col == 0 || col == width_ - 1)
             grid_[position] = Terrain::Wall;
     }
@@ -72,10 +73,9 @@ void Dungeon::add_inner_walls()
 
 bool Dungeon::within_bounds(Point coordinate) const
 {
-    std::size_t position = (coordinate.row_ * width_) + coordinate.col_; 
-    std::size_t row = position / width_;
-    std::size_t col = position % width_;
-    if (row <= 0 || row >= height_ - 1 || col <= 0 || col >= width_ - 1)
+    int row = coordinate.row_;
+    int col = coordinate.col_;
+    if (row < 0 || row > height_ - 1 || col < 0 || col > width_ - 1)
         return false;
     return true;   
 }
@@ -90,7 +90,7 @@ Terrain Dungeon::current_terrain(Point coordinate) const
 bool Dungeon::is_walkable(Point coordinate) const
 {
     auto terrain = static_cast<char>(current_terrain(coordinate));
-    if (terrain == '#' || !within_bounds(coordinate))
+    if (!within_bounds(coordinate) || terrain == '#')
         return false;
     return true;
 }

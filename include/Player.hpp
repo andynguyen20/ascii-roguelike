@@ -2,7 +2,7 @@
 
 #include "Point.hpp"
 
-constexpr int PLAYER_MAX_HEALTH = 10;
+constexpr int PLAYER_MAX_HEALTH = 8;
 constexpr int PLAYER_ATTACK_DAMAGE = 2;
 constexpr int PLAYER_ATTACK_RANGE = 1;
 
@@ -12,15 +12,6 @@ enum class EntityType : char
 // This enum will move into there
 {
     Player = '@'
-};
-
-enum class Direction
-{
-    Up,
-    Down,
-    Left, 
-    Right,
-    None
 };
 
 class Player 
@@ -33,8 +24,8 @@ private:
     int current_health_ = PLAYER_MAX_HEALTH;
 public:
     Player();
-    Point position();
-    EntityType entity_type();
-    void move_player(Direction direction);
+    Point position() const;
+    EntityType entity_type() const;
+    void move_player(Point next_position);
     int current_health() const { return current_health_; }; 
 };

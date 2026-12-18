@@ -2,18 +2,20 @@
 
 #include <cstddef>
 
+enum class Direction
+{
+    Up,
+    Down,
+    Left, 
+    Right,
+    None
+};
+
 struct Point 
 {
-    std::size_t row_;
-    std::size_t col_;
-    Point(std::size_t row, std::size_t col);
+    int row_;
+    int col_;
+    Point(int row, int col);
     bool operator==(const Point& a) const;
-    void up();
-    void down();
-    void left();
-    void right();
-    Point check_up();
-    Point check_down();
-    Point check_left();
-    Point check_right();
+    Point check_move(Direction direction) const;
 };

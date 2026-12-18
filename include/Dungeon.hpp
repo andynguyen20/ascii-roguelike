@@ -18,7 +18,7 @@ private:
     static constexpr std::size_t width_ = 10;
     static constexpr std::size_t height_ = 10;
     std::array<Terrain, width_ * height_> grid_ {};
-    Point exit_ {8, 8};
+    Point exit_ {8, 8}; // bottom right square by default
 public:
     Dungeon();
     void print() const;
@@ -32,5 +32,5 @@ public:
     std::size_t height() const {return height_; };
     Terrain current_terrain(Point coordinate) const;
     bool is_walkable(Point coordinate) const;
-    Point exit();
+    Point exit() const {return exit_; };
 };

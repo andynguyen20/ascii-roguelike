@@ -7,7 +7,7 @@ int main()
     try 
     {
         Game game;
-        game.print_game();
+        game.start_game();
     } 
     catch (const std::runtime_error& e)
     {

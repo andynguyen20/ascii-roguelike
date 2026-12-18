@@ -11,4 +11,6 @@ private:
 public:
     Game();
     void print_game();
+    void player_move(char move);
+    void start_game();
 };

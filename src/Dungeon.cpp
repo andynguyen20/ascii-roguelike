@@ -94,8 +94,3 @@ bool Dungeon::is_walkable(Point coordinate) const
         return false;
     return true;
 }
-
-Point Dungeon::exit()
-{
-    return exit_;
-}

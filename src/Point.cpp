@@ -12,3 +12,43 @@ bool Point::operator==(const Point& a) const
         return true;
     return false;
 }
+
+void Point::up()
+{
+    row_--;
+}
+
+void Point::down()
+{
+    row_++;
+}
+
+void Point::left()
+{
+    col_--;
+}
+
+void Point::right()
+{
+    col_++;
+}
+
+Point Point::check_up()
+{
+    return Point{row_ - 1, col_};
+}
+
+Point Point::check_down()
+{
+    return Point{row_ + 1, col_};
+}
+
+Point Point::check_left()
+{
+    return Point{row_, col_ - 1};
+}
+
+Point Point::check_right()
+{
+    return Point{row_, col_ + 1};
+}

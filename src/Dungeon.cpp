@@ -76,7 +76,7 @@ bool Dungeon::within_bounds(const Point& coordinate) const
 {
     int row = coordinate.row_;
     int col = coordinate.col_;
-    if (row < 0 || row > height_ - 1 || col < 0 || col > width_ - 1)
+    if (row <= 0 || row >= height_ - 1 || col <= 0 || col >= width_ - 1)
         return false;
     return true;   
 }

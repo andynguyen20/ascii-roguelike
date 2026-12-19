@@ -6,6 +6,8 @@
 
 #include <iostream>
 #include <stdexcept>
+#include <vector>
+#include <array>
 
 Game::Game()
     : dungeon_{}, player_{}
@@ -70,6 +72,15 @@ void Game::player_move(const char move)
     if (movable)
     {
         player_.move(next_point);
+        for (const auto& enemy : enemies_)
+        {
+            std::vector<Point> enemy_valid_neighbours = valid_neighbours(enemy->position());
+            Point next_position = enemy->choose_move(
+                player_current_position, 
+                enemy_valid_neighbours
+            );
+            enemy->move(next_position);
+        }
     }
 }
 
@@ -132,9 +143,38 @@ Entity* Game::enemy_square(const Point& position) const
     return nullptr;
 }
 
+bool Game::player_square(const Point& position) const
+{
+    return (position == player_.position());
+}
+
 bool Game::can_move_to(const Point& position) const
 {
-    if (dungeon_.is_walkable(position))
+    if (dungeon_.is_walkable(position) &&
+        !enemy_square(position) &&
+        !player_square(position))
         return true;
     return false;
+}
+
+std::vector<Point> Game::valid_neighbours(const Point& position)
+{
+    // Entities can only move adjacent to the square they're on
+    // so Up, Down, Left, and Right 
+    std::array<Point, 4> unvalidated_neighbours {
+        position.next_position(Direction::Up),
+        position.next_position(Direction::Down),
+        position.next_position(Direction::Left),
+        position.next_position(Direction::Right)
+    };
+    std::vector<Point> neighbours;
+
+    for (auto& neighbour : unvalidated_neighbours)
+    {
+        if (can_move_to(neighbour))
+        {
+            neighbours.push_back(neighbour);
+        }
+    }
+    return neighbours;
 }

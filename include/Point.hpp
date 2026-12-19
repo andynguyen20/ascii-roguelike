@@ -16,4 +16,6 @@ struct Point
     Point(int row, int col);
     bool operator==(const Point& a) const;
     Point next_position(Direction direction) const;
+    int row() const {return row_; };
+    int col() const {return col_; };
 };

@@ -17,7 +17,7 @@ Game::Game()
     
 }
 
-void Game::print_game() const
+void Game::print_game() 
 {
     for (std::size_t position = 0; position < dungeon_.width() * dungeon_.height(); ++position) 
     {
@@ -41,7 +41,7 @@ void Game::print_game() const
         }
     }
     std::cout << "\n\n";
-    std::cout << "Health: " << player_.current_health() << '/' << PLAYER_MAX_HEALTH << '\n';
+    display_all_health();
     std::cout << "Enter action (W/A/S/D): ";
 }
 
@@ -202,4 +202,23 @@ void Game::remove_dead_enemies()
         else
             ++it;
     }
+}
+
+void Game::display_player_health() const
+{
+    std::cout << player_.current_health() << "/" << player_.max_health() << '\n';
+}
+
+void Game::display_enemy_health() const
+{
+    for (const auto& enemy : enemies_)
+    {
+        std::cout << enemy->current_health() << "/" << enemy->max_health() << '\n';
+    }
+}
+
+void Game::display_all_health() const
+{
+    display_enemy_health();
+    display_player_health();
 }

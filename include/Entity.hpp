@@ -14,14 +14,15 @@ class Entity
 private:
     Point position_;
     EntityType entity_type_;
-    int current_health_;
+    const int max_health_;
     int attack_damage_;
     int attack_range_;
+    int current_health_;
 public:
     Entity(
         const Point& position, 
         EntityType entity_type, 
-        int current_health,
+        int max_health,
         int attack_damage,
         int attack_range
     );
@@ -33,5 +34,6 @@ public:
     int attack_damage() const {return attack_damage_; };
     void take_damage(int damage);
     bool is_dead();
+    int max_health() const {return max_health_; };
 };
 

@@ -12,7 +12,7 @@ public:
     Enemy(
         const Point& position,
         EntityType entity_type,
-        int current_health,
+        int max_health,
         int attack_damage,
         int attack_range
     );

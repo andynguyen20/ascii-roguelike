@@ -9,6 +9,8 @@
 #include <vector>
 #include <memory>
 
+constexpr int HEALTH_BAR_WIDTH = 8;
+
 enum class TileStatus
 {
     Free, 
@@ -25,7 +27,7 @@ private:
     std::vector<std::unique_ptr<Enemy>> enemies_;
 public:
     Game();
-    void print_game() const;
+    void print_game();
     void player_move(const char move);
     void start_game();
     void add_enemy(const EntityType entity_type, const Point& position);
@@ -35,4 +37,7 @@ public:
     std::vector<Point> valid_neighbours(const Point& position);
     void enemy_move(const Point& player_position);
     void remove_dead_enemies();
+    void display_player_health() const;
+    void display_enemy_health() const;
+    void display_all_health() const;
 };

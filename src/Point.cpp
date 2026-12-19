@@ -15,7 +15,7 @@ bool Point::operator==(const Point& a) const
     return false;
 }
 
-Point Point::check_move(Direction direction) const
+Point Point::next_position(Direction direction) const
 {
     switch (direction)
     {

@@ -65,11 +65,11 @@ void Game::player_move(const char move)
         default: 
             break;
     }
-    Point next_position = player_current_position.check_move(direction);
-    movable = dungeon_.is_walkable(next_position);
+    auto next_point = player_current_position.next_position(direction);
+    movable = can_move_to(next_point);
     if (movable)
     {
-        player_.move(next_position);
+        player_.move(next_point);
     }
 }
 
@@ -134,8 +134,7 @@ Entity* Game::enemy_square(const Point& position) const
 
 bool Game::can_move_to(const Point& position) const
 {
-    if (dungeon_.within_bounds(position) 
-        || dungeon_.is_walkable(position))
+    if (dungeon_.is_walkable(position))
         return true;
     return false;
 }

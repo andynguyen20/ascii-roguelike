@@ -15,5 +15,5 @@ struct Point
     int col_;
     Point(int row, int col);
     bool operator==(const Point& a) const;
-    Point check_move(Direction direction) const;
+    Point next_position(Direction direction) const;
 };

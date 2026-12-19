@@ -5,9 +5,11 @@
 #include "Dungeon.hpp"
 
 #include <iostream>
+#include <memory>
 #include <stdexcept>
 #include <vector>
 #include <array>
+#include <cstddef>
 
 Game::Game()
     : dungeon_{}, player_{}
@@ -47,7 +49,7 @@ void Game::player_move(const char move)
 {
     if (move != 'w' && move != 'a' && move != 's' && move != 'd')
         throw std::runtime_error{"Invalid move"};  
-    bool movable = false;
+    auto tile_status = TileStatus::Free;
     Point player_current_position = player_.position();
     Direction direction = Direction::None;
     switch (move) 
@@ -68,21 +70,18 @@ void Game::player_move(const char move)
             break;
     }
     auto next_point = player_current_position.next_position(direction);
-    movable = can_move_to(next_point);
-    if (movable)
+    tile_status = get_tile_status(next_point);
+    if (tile_status == TileStatus::Free)
     {
         player_.move(next_point);
-        for (const auto& enemy : enemies_)
-        {
-            std::vector<Point> enemy_valid_neighbours = valid_neighbours(enemy->position());
-            Point enemy_next_point = enemy->choose_move(
-                player_current_position, 
-                enemy_valid_neighbours
-            );
-            enemy->move(enemy_next_point);
-            
-        }
+    } else if (tile_status == TileStatus::OccupiedByEnemy)
+    {
+        Enemy* attacked_enemy = enemy_square(next_point);
+        attacked_enemy->take_damage(player_.attack_damage());
+        
     }
+    remove_dead_enemies();
+    enemy_move(player_current_position);
 }
 
 void Game::start_game()
@@ -118,8 +117,7 @@ void Game::start_game()
 
 void Game::add_enemy(const EntityType entity_type, const Point& position)
 {
-    if (!can_move_to(position)
-        || position == player_.position())
+    if (get_tile_status(position) != TileStatus::Free)
         throw std::runtime_error{"Not a valid square to place an enemy"};
     switch (entity_type)
     {
@@ -134,7 +132,7 @@ void Game::add_enemy(const EntityType entity_type, const Point& position)
     }
 }
 
-Entity* Game::enemy_square(const Point& position) const
+Enemy* Game::enemy_square(const Point& position) const
 {
     for (const auto& enemy : enemies_)
     {
@@ -149,13 +147,15 @@ bool Game::player_square(const Point& position) const
     return (position == player_.position());
 }
 
-bool Game::can_move_to(const Point& position) const
+TileStatus Game::get_tile_status(const Point& position) const
 {
-    if (dungeon_.is_walkable(position) &&
-        !enemy_square(position) &&
-        !player_square(position))
-        return true;
-    return false;
+    if (!dungeon_.is_walkable(position))
+        return TileStatus::Blocked;
+    if (enemy_square(position))
+        return TileStatus::OccupiedByEnemy;
+    if (player_square(position))
+        return TileStatus::OccupiedByPlayer;
+    return TileStatus::Free;
 }
 
 std::vector<Point> Game::valid_neighbours(const Point& position)
@@ -172,10 +172,34 @@ std::vector<Point> Game::valid_neighbours(const Point& position)
 
     for (auto& neighbour : unvalidated_neighbours)
     {
-        if (can_move_to(neighbour))
+        if (get_tile_status(neighbour) == TileStatus::Free)
         {
             neighbours.push_back(neighbour);
         }
     }
     return neighbours;
+}
+
+void Game::enemy_move(const Point& player_position)
+{
+    for (const auto& enemy : enemies_)
+    {
+        std::vector<Point> enemy_valid_neighbours = valid_neighbours(enemy->position());
+        Point enemy_next_point = enemy->choose_move(
+            player_position, 
+            enemy_valid_neighbours
+        );
+        enemy->move(enemy_next_point);
+    }
+}
+
+void Game::remove_dead_enemies()
+{
+    for (auto it = enemies_.begin(); it != enemies_.end();)
+    {
+        if ((*it)->is_dead())
+            it = enemies_.erase(it);
+        else
+            ++it;
+    }
 }

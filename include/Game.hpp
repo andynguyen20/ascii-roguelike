@@ -9,6 +9,14 @@
 #include <vector>
 #include <memory>
 
+enum class TileStatus
+{
+    Free, 
+    OccupiedByPlayer,
+    OccupiedByEnemy,
+    Blocked
+};
+
 class Game
 {
 private:
@@ -21,8 +29,10 @@ public:
     void player_move(const char move);
     void start_game();
     void add_enemy(const EntityType entity_type, const Point& position);
-    Entity* enemy_square(const Point& position) const;
+    Enemy* enemy_square(const Point& position) const;
     bool player_square(const Point& position) const;
-    bool can_move_to(const Point& position) const;
+    TileStatus get_tile_status(const Point& position) const;
     std::vector<Point> valid_neighbours(const Point& position);
+    void enemy_move(const Point& player_position);
+    void remove_dead_enemies();
 };

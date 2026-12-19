@@ -30,5 +30,8 @@ public:
     EntityType entity_type() const {return entity_type_; };
     void move(const Point& next_position);
     int current_health() const { return current_health_; };
+    int attack_damage() const {return attack_damage_; };
+    void take_damage(int damage);
+    bool is_dead();
 };
 

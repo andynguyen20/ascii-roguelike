@@ -19,3 +19,14 @@ void Entity::move(const Point& next_position)
     position_ = next_position;
 }
 
+void Entity::take_damage(int damage)
+{
+    current_health_ -= damage;
+}
+
+bool Entity::is_dead()
+{
+    if (current_health_ == 0) 
+        return true;
+    return false;
+}

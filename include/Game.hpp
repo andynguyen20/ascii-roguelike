@@ -16,8 +16,8 @@ private:
 public:
     Game();
     void print_game() const;
-    void player_move(char move);
+    void player_move(const char move);
     void start_game();
-    void add_enemy(EntityType entity_type, Point position);
-    bool enemy_square(Point position);
+    void add_enemy(const EntityType entity_type, const Point& position);
+    Entity* enemy_square(const Point& position) const;
 };

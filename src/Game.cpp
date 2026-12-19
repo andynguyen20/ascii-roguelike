@@ -24,6 +24,8 @@ void Game::print_game() const
         }
         if (temp == player_.position())
             std::cout << static_cast<char>(player_.entity_type()) << ' ';
+        else if (Entity* enemy = enemy_square(temp))
+            std::cout << static_cast<char>(enemy->entity_type()) << ' ';
         else if (temp == dungeon_.exit())
             std::cout << static_cast<char>(Terrain::Exit) << ' ';
         else
@@ -37,7 +39,7 @@ void Game::print_game() const
     std::cout << "Enter action (W/A/S/D): ";
 }
 
-void Game::player_move(char move)
+void Game::player_move(const char move)
 {
     if (move != 'w' && move != 'a' && move != 's' && move != 'd')
         throw std::runtime_error{"Invalid move"};  
@@ -98,13 +100,14 @@ void Game::start_game()
     }
 }
 
-void Game::add_enemy(EntityType entity_type, Point position)
+void Game::add_enemy(const EntityType entity_type, const Point& position)
 {
     switch (entity_type)
     {
         case EntityType::Goblin:
         {
-            Goblin goblin{position};
+            std::unique_ptr<Goblin> goblin = std::make_unique<Goblin>(position);
+            enemies_.push_back(std::move(goblin));
             break;
         }
         default:
@@ -112,10 +115,12 @@ void Game::add_enemy(EntityType entity_type, Point position)
     }
 }
 
-bool Game::enemy_square(Point position)
+Entity* Game::enemy_square(const Point& position) const
 {
     for (const auto& enemy : enemies_)
     {
+        if (enemy.get()->position() == position)
+            return enemy.get();
     }
-    return true;
+    return nullptr;
 }

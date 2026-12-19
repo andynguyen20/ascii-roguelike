@@ -75,11 +75,12 @@ void Game::player_move(const char move)
         for (const auto& enemy : enemies_)
         {
             std::vector<Point> enemy_valid_neighbours = valid_neighbours(enemy->position());
-            Point next_position = enemy->choose_move(
+            Point enemy_next_point = enemy->choose_move(
                 player_current_position, 
                 enemy_valid_neighbours
             );
-            enemy->move(next_position);
+            enemy->move(enemy_next_point);
+            
         }
     }
 }

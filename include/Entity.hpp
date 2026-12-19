@@ -1,0 +1,33 @@
+#pragma once
+
+#include "Point.hpp"
+
+enum class EntityType : char 
+{
+    Player = '@',
+    Goblin = 'G',
+    Archer = 'A'
+};
+
+class Entity 
+{
+private:
+    Point position_;
+    EntityType entity_type_;
+    int current_health_;
+    int attack_damage_;
+    int attack_range_;
+public:
+    Entity(
+        const Point& position, 
+        EntityType entity_type, 
+        int current_health,
+        int attack_damage,
+        int attack_range
+    );
+    Point position() const {return position_; };
+    EntityType entity_type() const {return entity_type_; };
+    void move(Point next_position);
+    int current_health() const { return current_health_; };
+};
+

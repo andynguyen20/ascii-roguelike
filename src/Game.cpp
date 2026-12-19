@@ -1,5 +1,8 @@
 #include "Game.hpp"
 #include "Player.hpp"
+#include "Entity.hpp"
+#include "Goblin.hpp"
+
 #include <iostream>
 
 Game::Game()
@@ -15,7 +18,7 @@ void Game::print_game() const
         int row = position / dungeon_.width();
         int col = position % dungeon_.width();
         Point temp {row, col};
-        if (position % dungeon_.width() == 0) 
+        if (col == 0) 
         {
             std::cout << '\n';
         }
@@ -61,7 +64,7 @@ void Game::player_move(char move)
     Point next_position = player_current_position.check_move(direction);
     movable = dungeon_.is_walkable(next_position);
     if (movable)
-        player_.move_player(next_position);
+        player_.move(next_position);
 }
 
 void Game::start_game()
@@ -93,4 +96,26 @@ void Game::start_game()
             break;
         }
     }
+}
+
+void Game::add_enemy(EntityType entity_type, Point position)
+{
+    switch (entity_type)
+    {
+        case EntityType::Goblin:
+        {
+            Goblin goblin{position};
+            break;
+        }
+        default:
+            break;
+    }
+}
+
+bool Game::enemy_square(Point position)
+{
+    for (const auto& enemy : enemies_)
+    {
+    }
+    return true;
 }

@@ -1,4 +1,5 @@
 #include "Point.hpp"
+
 #include <stdexcept>
 
 Point::Point(int row, int col)

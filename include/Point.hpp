@@ -1,7 +1,5 @@
 #pragma once
 
-#include <cstddef>
-
 enum class Direction
 {
     Up,

@@ -13,6 +13,8 @@ add_executable(ascii_roguelike
     src/Game.cpp
     src/Player.cpp
     src/Point.cpp
+    src/Entity.cpp
+    src/Goblin.cpp
 )
 
 target_include_directories(ascii_roguelike PRIVATE

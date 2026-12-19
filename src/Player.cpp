@@ -1,21 +1,13 @@
 #include "Player.hpp"
+#include "Entity.hpp"
 
 Player::Player()
+    : Entity{
+        Point{1,1},
+        EntityType::Player,
+        PLAYER_MAX_HEALTH,
+        PLAYER_ATTACK_DAMAGE,
+        PLAYER_ATTACK_RANGE
+      }
 {
-    
-}
-
-Point Player::position() const
-{
-    return position_;
-}
-
-EntityType Player::entity_type() const
-{
-    return entity_type_;
-}
-
-void Player::move_player(Point next_position)
-{
-    position_ = next_position;
 }

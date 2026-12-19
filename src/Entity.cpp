@@ -14,7 +14,7 @@ Entity::Entity(
 {
 }
 
-void Entity::move(Point next_position)
+void Entity::move(const Point& next_position)
 {
     position_ = next_position;
 }

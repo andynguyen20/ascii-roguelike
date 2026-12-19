@@ -25,9 +25,10 @@ public:
         int attack_damage,
         int attack_range
     );
+    virtual ~Entity() = default;
     Point position() const {return position_; };
     EntityType entity_type() const {return entity_type_; };
-    void move(Point next_position);
+    void move(const Point& next_position);
     int current_health() const { return current_health_; };
 };
 

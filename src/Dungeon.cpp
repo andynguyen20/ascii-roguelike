@@ -31,7 +31,7 @@ void Dungeon::create_walls()
     }
 }
 
-void Dungeon::create_exit(Point exit)
+void Dungeon::create_exit(const Point& exit)
 {
     // Make this more robust in the future so actual rows and columns can be passed
     // into exit instead of manual indices starting from 0 
@@ -72,7 +72,7 @@ void Dungeon::add_inner_walls()
     }
 }
 
-bool Dungeon::within_bounds(Point coordinate) const
+bool Dungeon::within_bounds(const Point& coordinate) const
 {
     int row = coordinate.row_;
     int col = coordinate.col_;
@@ -81,14 +81,14 @@ bool Dungeon::within_bounds(Point coordinate) const
     return true;   
 }
 
-Terrain Dungeon::current_terrain(Point coordinate) const
+Terrain Dungeon::current_terrain(const Point& coordinate) const
 {
     std::size_t position = (coordinate.row_ * width_) + coordinate.col_; 
     Terrain terrain = grid_[position];
     return terrain;
 }
 
-bool Dungeon::is_walkable(Point coordinate) const
+bool Dungeon::is_walkable(const Point& coordinate) const
 {
     if (!within_bounds(coordinate) || static_cast<char>(current_terrain(coordinate)) == '#')
         return false;

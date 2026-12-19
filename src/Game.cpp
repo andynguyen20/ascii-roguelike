@@ -2,8 +2,10 @@
 #include "Player.hpp"
 #include "Entity.hpp"
 #include "Goblin.hpp"
+#include "Dungeon.hpp"
 
 #include <iostream>
+#include <stdexcept>
 
 Game::Game()
     : dungeon_{}, player_{}
@@ -66,7 +68,9 @@ void Game::player_move(const char move)
     Point next_position = player_current_position.check_move(direction);
     movable = dungeon_.is_walkable(next_position);
     if (movable)
+    {
         player_.move(next_position);
+    }
 }
 
 void Game::start_game()
@@ -102,6 +106,9 @@ void Game::start_game()
 
 void Game::add_enemy(const EntityType entity_type, const Point& position)
 {
+    if (!can_move_to(position)
+        || position == player_.position())
+        throw std::runtime_error{"Not a valid square to place an enemy"};
     switch (entity_type)
     {
         case EntityType::Goblin:
@@ -123,4 +130,12 @@ Entity* Game::enemy_square(const Point& position) const
             return enemy.get();
     }
     return nullptr;
+}
+
+bool Game::can_move_to(const Point& position) const
+{
+    if (dungeon_.within_bounds(position) 
+        || dungeon_.is_walkable(position))
+        return true;
+    return false;
 }

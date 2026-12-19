@@ -27,11 +27,11 @@ private:
 public:
     Dungeon();
     void print() const;
-    void create_exit(Point exit);
-    bool within_bounds(Point coordinate) const;
+    void create_exit(const Point& exit);
+    bool within_bounds(const Point& coordinate) const;
     std::size_t width() const { return width_; }; 
     std::size_t height() const {return height_; };
-    Terrain current_terrain(Point coordinate) const;
-    bool is_walkable(Point coordinate) const;
+    Terrain current_terrain(const Point& coordinate) const;
+    bool is_walkable(const Point& coordinate) const;
     Point exit() const {return exit_; };
 };

@@ -3,6 +3,7 @@
 #include "Dungeon.hpp"
 #include "Entity.hpp"
 #include "Player.hpp"
+#include "Enemy.hpp"
 
 #include <vector>
 #include <memory>
@@ -12,7 +13,7 @@ class Game
 private:
     Dungeon dungeon_;
     Player player_;
-    std::vector<std::unique_ptr<Entity>> enemies_;
+    std::vector<std::unique_ptr<Enemy>> enemies_;
 public:
     Game();
     void print_game() const;
@@ -20,4 +21,5 @@ public:
     void start_game();
     void add_enemy(const EntityType entity_type, const Point& position);
     Entity* enemy_square(const Point& position) const;
+    bool can_move_to(const Point& position) const;
 };

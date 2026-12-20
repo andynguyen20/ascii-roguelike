@@ -3,6 +3,7 @@
 #include "Entity.hpp"
 #include "Goblin.hpp"
 #include "Dungeon.hpp"
+#include "Point.hpp"
 
 #include <iostream>
 #include <memory>
@@ -210,11 +211,12 @@ void Game::enemy_move()
             player_.position(), 
             enemy_valid_neighbours
         );
-        if (enemy_next_point == player_.position())
+        if (is_within_attack_range(enemy.get()))
         {
             player_.take_damage(enemy->attack_damage());
         }
-        else {
+        else 
+        {
             enemy->move(enemy_next_point);
         }
     }
@@ -248,4 +250,11 @@ void Game::display_all_health() const
 {
     display_enemy_health();
     display_player_health();
+}
+
+bool Game::is_within_attack_range(const Entity* attacker) const
+{
+    if (manhattan_distance(attacker->position(), player_.position()) == attacker->attack_range())
+        return true;
+    return false;
 }

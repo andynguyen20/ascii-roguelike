@@ -33,7 +33,8 @@ public:
     int current_health() const { return current_health_; };
     int attack_damage() const {return attack_damage_; };
     void take_damage(int damage);
-    bool is_dead();
+    bool is_dead() const;
     int max_health() const {return max_health_; };
+    int attack_range() const {return attack_range_; };
 };
 

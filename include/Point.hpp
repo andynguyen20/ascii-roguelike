@@ -1,5 +1,7 @@
 #pragma once
 
+#include <cmath>
+
 enum class Direction
 {
     Up,
@@ -19,3 +21,5 @@ struct Point
     int row() const {return row_; };
     int col() const {return col_; };
 };
+
+int manhattan_distance(const Point& attacker, const Point& target);

@@ -2,9 +2,6 @@
 #include "Enemy.hpp"
 #include "Point.hpp"
 
-#include <cmath>
-#include <iostream>
-
 Goblin::Goblin(const Point& position)
     : Enemy{
         position,
@@ -21,22 +18,11 @@ Point Goblin::choose_move(
     const std::vector<Point>& valid_positions
 ) const
 {
-    const int player_row = player_position.row();
-    const int player_col = player_position.col();
-    int goblin_row = position().row();
-    int goblin_col = position().col();
-    auto distance_to_player = [
-        player_row, 
-        player_col
-    ] (int goblin_row, int goblin_col) -> int {
-        return (std::abs(goblin_col - player_col) + std::abs(goblin_row - player_row));
-    };
-    int greedy_movement = distance_to_player(goblin_row, goblin_col);
+    int greedy_movement = manhattan_distance(position(), player_position);
     Point greedy_point = position();
     for (const auto& positions : valid_positions)
     {
-        goblin_col = positions.col();
-        auto temp = distance_to_player(positions.row(), positions.col());
+        auto temp = manhattan_distance(positions, player_position);
         if (temp < greedy_movement)
         {
             greedy_movement = temp;

@@ -31,3 +31,9 @@ Point Point::next_position(Direction direction) const
             throw std::runtime_error{"Invalid Direction"};
     }
 }
+
+int manhattan_distance(const Point& attacker, const Point& target)
+{
+    return (std::abs(attacker.col() - target.col()) + 
+            std::abs(attacker.row() - target.row()));
+}

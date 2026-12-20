@@ -38,7 +38,10 @@ Point Goblin::choose_move(
         goblin_col = positions.col();
         auto temp = distance_to_player(positions.row(), positions.col());
         if (temp < greedy_movement)
+        {
+            greedy_movement = temp;
             greedy_point = positions;
+        }
     }
     return greedy_point;
 }

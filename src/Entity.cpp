@@ -27,7 +27,7 @@ void Entity::take_damage(int damage)
 
 bool Entity::is_dead()
 {
-    if (current_health_ == 0) 
+    if (current_health_ <= 0) 
         return true;
     return false;
 }

@@ -261,6 +261,8 @@ void Game::display_enemy_health() const
             case EntityType::Archer:
                 std::cout << "Archer " << enemy->identity() << " Health: ";
                 break;
+            default: 
+                break;
         }
         std::cout << enemy->current_health() << "/" << enemy->max_health() << '\n';
     }

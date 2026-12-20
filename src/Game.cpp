@@ -45,7 +45,7 @@ void Game::print_game()
     std::cout << "Enter action (W/A/S/D): ";
 }
 
-void Game::player_move(const char move)
+GameState Game::player_move(const char move)
 {
     if (move != 'w' && move != 'a' && move != 's' && move != 'd')
         throw std::runtime_error{"Invalid move"};  
@@ -74,14 +74,20 @@ void Game::player_move(const char move)
     if (tile_status == TileStatus::Free)
     {
         player_.move(next_point);
-    } else if (tile_status == TileStatus::OccupiedByEnemy)
+    } 
+    else if (tile_status == TileStatus::OccupiedByEnemy)
     {
         Enemy* attacked_enemy = enemy_square(next_point);
         attacked_enemy->take_damage(player_.attack_damage());
-        
     }
     remove_dead_enemies();
     enemy_move(player_current_position);
+    if (player_.is_dead())
+        return GameState::Lost;
+    else if (player_.position() == dungeon_.exit())
+        return GameState::Won;
+    else   
+        return GameState::Running;
 }
 
 void Game::start_game()
@@ -105,11 +111,17 @@ void Game::start_game()
             std::cout << "Invalid move | W A S D\n";
             continue;
         }
-        player_move(input_move);
-        if (player_.position() == dungeon_.exit())
+        GameState game_state = player_move(input_move);
+        if (game_state == GameState::Won)
         {
             print_game();
             std::cout << "You win!!!\n";
+            break;
+        }
+        if (game_state == GameState::Lost)
+        {
+            std::cout << "GAME OVER\n";
+            std::cout << "You have been defeated!\n";
             break;
         }
     }
@@ -172,7 +184,8 @@ std::vector<Point> Game::valid_neighbours(const Point& position)
 
     for (auto& neighbour : unvalidated_neighbours)
     {
-        if (get_tile_status(neighbour) == TileStatus::Free)
+        if (get_tile_status(neighbour) == TileStatus::Free ||
+            get_tile_status(neighbour) == TileStatus::OccupiedByPlayer)
         {
             neighbours.push_back(neighbour);
         }
@@ -189,7 +202,13 @@ void Game::enemy_move(const Point& player_position)
             player_position, 
             enemy_valid_neighbours
         );
-        enemy->move(enemy_next_point);
+        if (enemy_next_point == player_.position())
+        {
+            player_.take_damage(enemy->attack_damage());
+        }
+        else {
+            enemy->move(enemy_next_point);
+        }
     }
 }
 

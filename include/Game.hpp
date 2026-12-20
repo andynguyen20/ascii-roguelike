@@ -11,6 +11,13 @@
 
 constexpr int HEALTH_BAR_WIDTH = 8;
 
+enum class GameState
+{
+    Running,
+    Won,
+    Lost
+};
+
 enum class TileStatus
 {
     Free, 
@@ -28,7 +35,7 @@ private:
 public:
     Game();
     void print_game();
-    void player_move(const char move);
+    GameState player_move(const char move);
     void start_game();
     void add_enemy(const EntityType entity_type, const Point& position);
     Enemy* enemy_square(const Point& position) const;

@@ -32,8 +32,8 @@ Point Point::next_position(Direction direction) const
     }
 }
 
-int manhattan_distance(const Point& attacker, const Point& target)
+int manhattan_distance(const Point& a, const Point& b)
 {
-    return (std::abs(attacker.col() - target.col()) + 
-            std::abs(attacker.row() - target.row()));
+    return (std::abs(a.col() - b.col()) + 
+            std::abs(a.row() - b.row()));
 }

@@ -22,4 +22,4 @@ struct Point
     int col() const {return col_; };
 };
 
-int manhattan_distance(const Point& attacker, const Point& target);
+int manhattan_distance(const Point& a, const Point& b);

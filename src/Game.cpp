@@ -189,8 +189,7 @@ std::vector<Point> Game::valid_neighbours(const Point& position)
 
     for (auto& neighbour : unvalidated_neighbours)
     {
-        if (get_tile_status(neighbour) == TileStatus::Free ||
-            get_tile_status(neighbour) == TileStatus::OccupiedByPlayer)
+        if (get_tile_status(neighbour) == TileStatus::Free)
         {
             neighbours.push_back(neighbour);
         }
@@ -206,17 +205,17 @@ void Game::enemy_move()
         {
             return;
         }
-        std::vector<Point> enemy_valid_neighbours = valid_neighbours(enemy->position());
-        Point enemy_next_point = enemy->choose_move(
-            player_.position(), 
-            enemy_valid_neighbours
-        );
         if (is_within_attack_range(enemy.get()))
         {
             player_.take_damage(enemy->attack_damage());
         }
         else 
         {
+            std::vector<Point> enemy_valid_neighbours = valid_neighbours(enemy->position());
+            Point enemy_next_point = enemy->choose_move(
+                player_.position(), 
+                enemy_valid_neighbours
+            );
             enemy->move(enemy_next_point);
         }
     }
@@ -254,7 +253,7 @@ void Game::display_all_health() const
 
 bool Game::is_within_attack_range(const Entity* attacker) const
 {
-    if (manhattan_distance(attacker->position(), player_.position()) == attacker->attack_range())
+    if (manhattan_distance(attacker->position(), player_.position()) <= attacker->attack_range())
         return true;
     return false;
 }

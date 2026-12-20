@@ -14,8 +14,4 @@ class Goblin : public Enemy
 private:
 public:
     Goblin(const Point& position);
-    Point choose_move(
-        const Point& player_position,
-        const std::vector<Point>& valid_positions
-    ) const override;
 };

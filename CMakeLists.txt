@@ -16,6 +16,7 @@ add_executable(ascii_roguelike
     src/Entity.cpp
     src/Goblin.cpp
     src/Enemy.cpp
+    src/Archer.cpp
 )
 
 target_include_directories(ascii_roguelike PRIVATE

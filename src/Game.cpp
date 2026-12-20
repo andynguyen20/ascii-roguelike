@@ -4,6 +4,7 @@
 #include "Goblin.hpp"
 #include "Dungeon.hpp"
 #include "Point.hpp"
+#include "Archer.hpp"
 
 #include <iostream>
 #include <memory>
@@ -142,6 +143,12 @@ void Game::add_enemy(const EntityType entity_type, const Point& position)
         {
             std::unique_ptr<Goblin> goblin = std::make_unique<Goblin>(position);
             enemies_.push_back(std::move(goblin));
+            break;
+        }
+        case EntityType::Archer:
+        {
+            std::unique_ptr<Archer> archer = std::make_unique<Archer>(position);
+            enemies_.push_back(std::move(archer));
             break;
         }
         default:

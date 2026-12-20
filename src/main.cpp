@@ -10,7 +10,7 @@ int main()
     {
         Game game;
         game.add_enemy(EntityType::Goblin, Point{1, 8}); // adds a goblin to the top right
-        game.add_enemy(EntityType::Goblin, Point{8,1});
+        game.add_enemy(EntityType::Archer, Point{8,1});
         game.add_enemy(EntityType::Goblin, Point{7,7});
         game.start_game();
     } 

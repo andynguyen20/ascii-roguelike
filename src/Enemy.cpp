@@ -36,3 +36,8 @@ Point Enemy::choose_move(
     }
     return greedy_point;
 }
+
+void Enemy::set_identity(int identity)
+{
+    identity_ = identity;
+}

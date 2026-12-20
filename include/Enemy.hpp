@@ -8,6 +8,7 @@
 class Enemy : public Entity
 {
 private:
+    int identity_;
 public:
     Enemy(
         const Point& position,
@@ -16,6 +17,8 @@ public:
         int attack_damage,
         int attack_range
     );
+    void set_identity(int identity);
+    int identity() const {return identity_; };
     // currently Goblin and Archer use the exact same 
     // moving algorithm but when a new enemy is introduced
     // another algorithm may be implemented or the Goblin's and 

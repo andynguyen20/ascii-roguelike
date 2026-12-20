@@ -48,4 +48,5 @@ public:
     void display_enemy_health() const;
     void display_all_health() const;
     bool is_within_attack_range(const Entity* attacker) const;
+    void set_enemy_identity();
 };

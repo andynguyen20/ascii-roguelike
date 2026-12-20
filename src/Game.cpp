@@ -135,6 +135,8 @@ void Game::start_game()
 
 void Game::add_enemy(const EntityType entity_type, const Point& position)
 {
+    static int goblin_count = 0;
+    static int archer_count = 0;
     if (get_tile_status(position) != TileStatus::Free)
         throw std::runtime_error{"Not a valid square to place an enemy"};
     switch (entity_type)
@@ -142,12 +144,14 @@ void Game::add_enemy(const EntityType entity_type, const Point& position)
         case EntityType::Goblin:
         {
             std::unique_ptr<Goblin> goblin = std::make_unique<Goblin>(position);
+            goblin->set_identity(++goblin_count);
             enemies_.push_back(std::move(goblin));
             break;
         }
         case EntityType::Archer:
         {
             std::unique_ptr<Archer> archer = std::make_unique<Archer>(position);
+            archer->set_identity(++archer_count);
             enemies_.push_back(std::move(archer));
             break;
         }
@@ -241,6 +245,7 @@ void Game::remove_dead_enemies()
 
 void Game::display_player_health() const
 {
+    std::cout << "Player Health: ";
     std::cout << player_.current_health() << "/" << player_.max_health() << '\n';
 }
 
@@ -248,6 +253,15 @@ void Game::display_enemy_health() const
 {
     for (const auto& enemy : enemies_)
     {
+        switch (enemy->entity_type())
+        {
+            case EntityType::Goblin:
+                std::cout << "Goblin " << enemy->identity() << " Health: ";
+                break;
+            case EntityType::Archer:
+                std::cout << "Archer " << enemy->identity() << " Health: ";
+                break;
+        }
         std::cout << enemy->current_health() << "/" << enemy->max_health() << '\n';
     }
 }
@@ -264,3 +278,4 @@ bool Game::is_within_attack_range(const Entity* attacker) const
         return true;
     return false;
 }
+

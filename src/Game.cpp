@@ -52,7 +52,7 @@ GameState Game::player_move(const char move)
     auto tile_status = TileStatus::Free;
     Point player_current_position = player_.position();
     Direction direction = Direction::None;
-    bool player_moved = false;
+    bool turn_consumed = false;
     switch (move) 
     {
         case 'w':
@@ -75,21 +75,21 @@ GameState Game::player_move(const char move)
     if (tile_status == TileStatus::Free)
     {
         player_.move(next_point);
-        player_moved = true;
+        turn_consumed = true;
     } 
     else if (tile_status == TileStatus::OccupiedByEnemy)
     {
         Enemy* attacked_enemy = enemy_square(next_point);
         attacked_enemy->take_damage(player_.attack_damage());
-        player_moved = true;
+        turn_consumed = true;
     }
     remove_dead_enemies();
-    if (player_moved)
-        enemy_move(next_point);
+    if (player_.position() == dungeon_.exit())
+        return GameState::Won;
+    if (turn_consumed)
+        enemy_move();
     if (player_.is_dead())
         return GameState::Lost;
-    else if (player_.position() == dungeon_.exit())
-        return GameState::Won;
     else   
         return GameState::Running;
 }
@@ -197,7 +197,7 @@ std::vector<Point> Game::valid_neighbours(const Point& position)
     return neighbours;
 }
 
-void Game::enemy_move(const Point& player_position)
+void Game::enemy_move()
 {
     for (const auto& enemy : enemies_)
     {
@@ -207,7 +207,7 @@ void Game::enemy_move(const Point& player_position)
         }
         std::vector<Point> enemy_valid_neighbours = valid_neighbours(enemy->position());
         Point enemy_next_point = enemy->choose_move(
-            player_position, 
+            player_.position(), 
             enemy_valid_neighbours
         );
         if (enemy_next_point == player_.position())

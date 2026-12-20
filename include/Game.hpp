@@ -42,7 +42,7 @@ public:
     bool player_square(const Point& position) const;
     TileStatus get_tile_status(const Point& position) const;
     std::vector<Point> valid_neighbours(const Point& position);
-    void enemy_move(const Point& player_position);
+    void enemy_move();
     void remove_dead_enemies();
     void display_player_health() const;
     void display_enemy_health() const;
